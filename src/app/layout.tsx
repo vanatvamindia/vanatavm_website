@@ -52,6 +52,13 @@ export const metadata: Metadata = {
     title: "Vanatvam | Sustainable Managed Farmland",
     card: "summary_large_image",
   },
+  verification: {
+    // Re-verifies vanatvam.com in Google Search Console. The GSC property lost
+    // verification after the CRA -> Next.js migration (the old verification
+    // file/tag never carried over into this codebase); re-add here if GSC
+    // ever issues a new token.
+    google: "a7eb9a8a56410047",
+  },
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
