@@ -24,6 +24,9 @@ export const metadata: Metadata = {
     "Brindavana Pavagada", "Madhuvana Maddur", "Anantavana Kabini", "Ishavana Kaveri Riverfront",
   ],
   authors: [{ name: "VanaTvam Private Limited" }],
+  alternates: {
+    canonical: "https://www.vanatvam.com/",
+  },
   openGraph: {
     title: "VanaTvam | Sustainable Managed Farmland",
     description: "Experience living ecosystems with VanaTvam's sustainable managed farmlands in Karnataka.",
