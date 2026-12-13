@@ -308,7 +308,6 @@ export default function Madhuvana() {
             background: "var(--bg-cream, #f9f8f6)",
           }}
         >
-          <FloatingOrb size={260} top="-60px" right="-60px" />
           <div
             className="container"
             style={{

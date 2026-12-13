@@ -420,20 +420,6 @@ export default function Home() {
           overflow: "hidden",
         }}
       >
-        <div
-          style={{
-            position: "absolute",
-            top: "10%",
-            right: "-10%",
-            width: "50vw",
-            height: "50vw",
-            background:
-              "radial-gradient(circle, rgba(198,162,101,0.06) 0%, transparent 70%)",
-            zIndex: 0,
-            borderRadius: "50%",
-          }}
-        />
-
         <div className="container relative" style={{ zIndex: 1 }}>
           <div
             style={{
