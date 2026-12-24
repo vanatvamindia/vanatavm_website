@@ -1,5 +1,4 @@
 import { NextResponse } from 'next/server';
-import { writeClient } from '@/sanity/client';
 import { createBiginContact } from '@/lib/zohoBigin';
 import { sendLeadNotificationEmail } from '@/lib/mailer';
 import { attributionFromBody } from '@/lib/leadAttribution';
@@ -28,54 +27,34 @@ export async function POST(req: Request) {
     );
   }
 
-  let leadId: string | undefined;
+  const lead = { name, phone, email, project, date, message, source, ...attribution };
+  const submittedAt = new Date().toISOString();
+
+  // The lead goes to Zoho Bigin and the notification email. One failing does not stop the
+  // other, and the request only fails if neither of them received the lead.
+  let delivered = false;
 
   try {
-    const lead = await writeClient.create({
-      _type: 'lead',
-      name,
-      phone,
-      email,
-      project: project || undefined,
-      preferredDate: date || undefined,
-      message: message || undefined,
-      source,
-      ...attribution,
-      submittedAt: new Date().toISOString(),
-    });
-    leadId = lead._id;
+    await createBiginContact(lead);
+    delivered = true;
   } catch (error) {
-    console.error('Failed to save lead to Sanity:', error);
+    console.error('Failed to push lead to Zoho Bigin:', error);
+  }
+
+  try {
+    const result = await sendLeadNotificationEmail({ ...lead, submittedAt });
+    // The mailer returns without sending when SMTP is not configured.
+    if (result.success) delivered = true;
+  } catch (error) {
+    console.error('Failed to send lead notification email via Nodemailer:', error);
+  }
+
+  if (!delivered) {
     return NextResponse.json(
       { error: 'Failed to save your request. Please try again or contact us directly.' },
       { status: 500 }
     );
   }
 
-  // Best-effort push to Zoho Bigin CRM. The lead is already safely stored in
-  // Sanity above, so a Bigin failure is logged but does not fail the request.
-  try {
-    await createBiginContact({ name, phone, email, project, date, message, source, ...attribution });
-  } catch (error) {
-    console.error('Failed to push lead to Zoho Bigin:', error);
-  }
-
-  // Best-effort notification email via Nodemailer to client/admin
-  try {
-    await sendLeadNotificationEmail({
-      name,
-      phone,
-      email,
-      project,
-      date,
-      message,
-      source,
-      ...attribution,
-      submittedAt: new Date().toISOString(),
-    });
-  } catch (error) {
-    console.error('Failed to send lead notification email via Nodemailer:', error);
-  }
-
-  return NextResponse.json({ success: true, id: leadId });
+  return NextResponse.json({ success: true });
 }
