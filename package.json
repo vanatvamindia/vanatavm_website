@@ -10,6 +10,7 @@
     "images": "node scripts/generate-image-variants.mjs"
   },
   "dependencies": {
+    "@next/third-parties": "^16.4.6",
     "@portabletext/react": "^8.0.1",
     "@sanity/image-url": "^2.1.1",
     "@sanity/vision": "^5.31.2",

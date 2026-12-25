@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { m as motion } from "framer-motion";
 import { getAttribution } from "@/lib/attribution";
+import { trackLead } from "@/lib/analytics";
 import Navigation from "@/app/components/Navigation";
 import Footer from "@/app/components/Footer";
 import Magnetic from "@/components/premium/Magnetic";
@@ -47,6 +48,7 @@ export default function Contact() {
       window.clearTimeout(timer);
       if (!res.ok) throw new Error("Submission failed");
       setSubmitted(true);
+      trackLead("contact");
     } catch (err) {
       console.error("Form submission error:", err);
       setError("Something went wrong. Please call or WhatsApp us directly.");

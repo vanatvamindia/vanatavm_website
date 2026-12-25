@@ -4,6 +4,7 @@ import React, { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import Script from 'next/script';
 import { LazyMotion } from 'framer-motion';
+import Analytics from '@/components/Analytics';
 import FloatingController from '@/components/premium/FloatingController';
 import FloatingWhatsApp from '@/components/premium/FloatingWhatsApp';
 import GrainOverlay from '@/components/premium/GrainOverlay';
@@ -72,6 +73,7 @@ export default function MarketingShell({ children }: { children: React.ReactNode
     <LazyMotion features={loadMotionFeatures}>
       <FloatingController />
       <FloatingWhatsApp />
+      <Analytics />
 
       {/* Kenyt Chat AI Embed Script placed directly under the WhatsApp floating icon */}
       <Script
