@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import { m as motion } from 'framer-motion';
 import { getAttribution } from '@/lib/attribution';
+import { trackLead } from "@/lib/analytics";
 import Navigation from '@/app/components/Navigation';
 import Footer from '@/app/components/Footer';
 import RevealText from '@/components/premium/RevealText';
@@ -41,6 +42,7 @@ export default function BookAVisit() {
       });
       if (!res.ok) throw new Error('Submission failed');
       setSubmitted(true);
+      trackLead("book_a_visit");
       e.currentTarget.reset();
     } catch (err) {
       console.error('Visit request submission error:', err);

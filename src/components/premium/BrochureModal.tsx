@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { m as motion, AnimatePresence } from "framer-motion";
 import { getAttribution } from "@/lib/attribution";
+import { trackLead } from "@/lib/analytics";
 import { X, Leaf, Download, CheckCircle2 } from "lucide-react";
 
 export type BrochureModalProps = {
@@ -113,6 +114,7 @@ export default function BrochureModal({
 
     setSubmitting(false);
     setSubmitted(true);
+    trackLead("brochure");
 
     // Trigger PDF download automatically
     if (brochureUrl) {

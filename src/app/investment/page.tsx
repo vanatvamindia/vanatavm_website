@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import Image from 'next/image';
 import { m as motion } from 'framer-motion';
 import { getAttribution } from '@/lib/attribution';
+import { trackLead } from "@/lib/analytics";
 import { ArrowRight, ArrowUpRight, ShieldCheck, TrendingUp, Clock, Coins, Globe, TrendingDown, CheckCircle2 } from 'lucide-react';
 import Navigation from '@/app/components/Navigation';
 import Footer from '@/app/components/Footer';
@@ -85,6 +86,7 @@ export default function Investment() {
       });
       if (!res.ok) throw new Error('Submission failed');
       setFormSubmitted(true);
+      trackLead("investment");
     } catch (err) {
       console.error('Investment form submission error:', err);
       setError('Something went wrong. Please call or WhatsApp us directly.');

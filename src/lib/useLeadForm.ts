@@ -2,6 +2,7 @@
 
 import { useCallback, useState, type FormEvent } from "react";
 import { getAttribution } from "@/lib/attribution";
+import { trackLead } from "@/lib/analytics";
 
 export type LeadFormStatus = "idle" | "submitting" | "success" | "error";
 
@@ -39,6 +40,7 @@ export function useLeadForm(source: string) {
         if (!res.ok) throw new Error("Submission failed");
         form.reset();
         setStatus("success");
+        trackLead(source);
       } catch (error) {
         console.error("Lead form submission error:", error);
         setStatus("error");

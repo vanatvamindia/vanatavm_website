@@ -53,7 +53,7 @@ export default function PrivacyPolicy() {
 
               <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.5rem', color: 'var(--bg-dark-forest)', marginTop: '40px', marginBottom: '15px' }}>4. Third Parties and Cookies</h3>
               <p style={{ marginBottom: '20px' }}>
-                We store enquiries using trusted service providers (Sanity for records and Zoho for managing follow-ups). Our website also uses a Meta (Facebook) Pixel to measure our advertising, and embeds Google Maps and YouTube, which may set their own cookies. You can control cookies in your browser settings. To ask us to correct or delete your details, email info@vanatvam.com.
+                We store enquiries using trusted service providers (Sanity for records and Zoho for managing follow-ups). Our website also uses Google Analytics to understand how visitors use the site and a Meta (Facebook) Pixel to measure our advertising, and embeds Google Maps and YouTube, which may set their own cookies. You can control cookies in your browser settings. To ask us to correct or delete your details, email info@vanatvam.com.
               </p>
 
               <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.5rem', color: 'var(--bg-dark-forest)', marginTop: '40px', marginBottom: '15px' }}>5. Data Security</h3>
